@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{8F3C1A42-6B7E-4D59-9C21-0A5E7B4D8E13}</ProjectGuid>
+    <RootNamespace>WaveCrypt</RootNamespace>
+    <WindowsTargetPlatformVersion>$(LatestTargetPlatformVersion)</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)build\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\$(Configuration)\</IntDir>
+    <TargetName>WaveCrypt</TargetName>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level4</WarningLevel>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>user32.lib;gdi32.lib;winmm.lib;bcrypt.lib;comdlg32.lib;shell32.lib;comctl32.lib;d2d1.lib;dwrite.lib;mfplat.lib;mfreadwrite.lib;mfuuid.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\selftest.cpp" />
+    <ClCompile Include="src\domain\Fourier.cpp" />
+    <ClCompile Include="src\domain\SecretEnvelope.cpp" />
+    <ClCompile Include="src\application\usecases\LoadTrack.cpp" />
+    <ClCompile Include="src\application\usecases\AnalyzeSpectrum.cpp" />
+    <ClCompile Include="src\application\usecases\HideMessage.cpp" />
+    <ClCompile Include="src\application\usecases\RevealMessage.cpp" />
+    <ClCompile Include="src\infrastructure\PathUtils.cpp" />
+    <ClCompile Include="src\infrastructure\crypto\Sha256.cpp" />
+    <ClCompile Include="src\infrastructure\crypto\HmacAuthenticator.cpp" />
+    <ClCompile Include="src\infrastructure\crypto\IteratedHashDerivation.cpp" />
+    <ClCompile Include="src\infrastructure\crypto\ChaCha20Cipher.cpp" />
+    <ClCompile Include="src\infrastructure\crypto\SystemRandomSource.cpp" />
+    <ClCompile Include="src\infrastructure\codecs\WavCodec.cpp" />
+    <ClCompile Include="src\infrastructure\codecs\MediaFoundationDecoder.cpp" />
+    <ClCompile Include="src\infrastructure\stego\LsbWavCarrier.cpp" />
+    <ClCompile Include="src\infrastructure\stego\AppendedBlockCarrier.cpp" />
+    <ClCompile Include="src\infrastructure\audio\WaveOutPlayer.cpp" />
+    <ClCompile Include="src\presentation\Renderer.cpp" />
+    <ClCompile Include="src\presentation\MainWindow.cpp" />
+    <ClCompile Include="src\composition\CompositionRoot.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="WaveCrypt.rc" />
+    <Image Include="src\presentation\WaveCrypt.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="src\selftest.h" />
+    <ClInclude Include="src\domain\AudioBuffer.h" />
+    <ClInclude Include="src\domain\Fourier.h" />
+    <ClInclude Include="src\domain\Result.h" />
+    <ClInclude Include="src\domain\SecretEnvelope.h" />
+    <ClInclude Include="src\domain\SecretMessage.h" />
+    <ClInclude Include="src\domain\Spectrum.h" />
+    <ClInclude Include="src\application\ports\IAudioDecoder.h" />
+    <ClInclude Include="src\application\ports\IAudioEncoder.h" />
+    <ClInclude Include="src\application\ports\IAudioPlayer.h" />
+    <ClInclude Include="src\application\ports\ICipher.h" />
+    <ClInclude Include="src\application\ports\IKeyDerivation.h" />
+    <ClInclude Include="src\application\ports\IMessageAuthenticator.h" />
+    <ClInclude Include="src\application\ports\IRandomSource.h" />
+    <ClInclude Include="src\application\ports\ISecretCarrier.h" />
+    <ClInclude Include="src\application\usecases\AnalyzeSpectrum.h" />
+    <ClInclude Include="src\application\usecases\HideMessage.h" />
+    <ClInclude Include="src\application\usecases\LoadTrack.h" />
+    <ClInclude Include="src\application\usecases\RevealMessage.h" />
+    <ClInclude Include="src\infrastructure\PathUtils.h" />
+    <ClInclude Include="src\infrastructure\audio\WaveOutPlayer.h" />
+    <ClInclude Include="src\infrastructure\codecs\MediaFoundationDecoder.h" />
+    <ClInclude Include="src\infrastructure\codecs\WavCodec.h" />
+    <ClInclude Include="src\infrastructure\crypto\ChaCha20Cipher.h" />
+    <ClInclude Include="src\infrastructure\crypto\HmacAuthenticator.h" />
+    <ClInclude Include="src\infrastructure\crypto\IteratedHashDerivation.h" />
+    <ClInclude Include="src\infrastructure\crypto\Sha256.h" />
+    <ClInclude Include="src\infrastructure\crypto\SystemRandomSource.h" />
+    <ClInclude Include="src\infrastructure\stego\AppendedBlockCarrier.h" />
+    <ClInclude Include="src\infrastructure\stego\LsbWavCarrier.h" />
+    <ClInclude Include="src\presentation\MainWindow.h" />
+    <ClInclude Include="src\presentation\Renderer.h" />
+    <ClInclude Include="src\presentation\Theme.h" />
+    <ClInclude Include="src\composition\CompositionRoot.h" />
+  </ItemGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,29 @@
+# Результаты сборки
+build/
+obj/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.iobj
+*.ipdb
+*.exp
+*.lib
+
+# Пользовательские файлы Visual Studio
+.vs/
+*.user
+*.suo
+
+# Временные файлы тестов
+*.log
+test_*.wav
+selftest_*.wav
+
+# JetBrains
+.idea/
+
+# ...но готовая сборка нужна рядом с исходниками
+!WaveCrypt.exe
+!WaveCrypt.exe.manifest
